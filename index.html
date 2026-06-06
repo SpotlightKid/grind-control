@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Behringer Grind Synthesizer Control">
+    <meta name="theme-color" content="#1e1e1e">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='120' fill='%23FF6B35' font-family='monospace' font-weight='bold'>G</text></svg>">
+    <link rel="stylesheet" href="assets/css/uikit.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <title>Behringer Grind Control</title>
+</head>
+<body>
+    <div class="uk-container uk-margin">
+        <div class="uk-card uk-card-default uk-margin-bottom">
+            <div class="uk-card-header">
+                <h3 class="uk-card-title">Behringer Grind Control</h3>
+            </div>
+
+            <div class="uk-card-body">
+                <ul class="uk-accordion-default" id="midi-settings-container" uk-accordion="multiple: true">
+                    <!-- MIDI Device Selection -->
+                    <li>
+                        <a class="uk-accordion-title" href>MIDI Device <span uk-accordion-icon /></a>
+                        <div class="uk-accordion-content uk-grid-small" uk-grid>
+                            <div>
+                                <select class="uk-select" id="midi-device">
+                                    <option value="">Select a MIDI device...</option>
+                                </select>
+                            </div>
+                            <div class="uk-width-1-3">
+                                <span id="device-status" class="uk-text-small uk-margin-left"></span>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- Actions -->
+                <div class="uk-accordion-content" uk-margin>
+                    <button class="uk-button uk-button-primary" id="get-settings-btn">Get All</button>
+                    <button class="uk-button uk-button-primary" id="send-settings-btn">Send All</button>
+                    <button class="uk-button uk-button-primary" id="restore-factory-btn">Restore Factory Settings</button>
+                </div>
+
+                <form class="uk-form-horizontal uk-margin-large">
+                    <!-- Pitch Bend Range -->
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="pitch-bend">Pitch Bend Range:</label>
+                        <div class="uk-form-controls">
+                            <input class="uk-range" id="pitch-bend" type="range" min="0" max="12" value="0">
+                            <div class="uk-text-center"><span id="pitch-bend-value">0</span> semitones</div>
+                        </div>
+                    </div>
+
+                    <!-- MIDI Clock Enable -->
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="midi-clock-enable">Send MIDI Clock:</label>
+                        <div class="uk-form-controls">
+                            <label><input class="uk-checkbox" id="midi-clock-enable" type="checkbox"> Enable</label>
+                        </div>
+                    </div>
+
+                    <!-- Sequencer Auto Play -->
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="seq-auto-play">Sequencer Auto Play:</label>
+                        <div class="uk-form-controls">
+                            <label><input class="uk-checkbox" id="seq-auto-play" type="checkbox"> Enable</label>
+                        </div>
+                    </div>
+
+                    <!-- Clock Source -->
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="clock-source">Clock Source:</label>
+                        <div class="uk-form-controls">
+                            <select class="uk-select" id="clock-source">
+                                <option value="0">Internal</option>
+                                <option value="1">MIDI</option>
+                                <option value="2">USB</option>
+                                <option value="3">EXT</option>
+                                <option value="4">AUTO</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Clock Type -->
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="clock-type">Clock Type:</label>
+                        <div class="uk-form-controls">
+                            <select class="uk-select" id="clock-type">
+                                <option value="0">1PPS</option>
+                                <option value="1">2PPQ</option>
+                                <option value="2">24PPQN</option>
+                                <option value="3">48PPQN</option>
+                                <option value="4">CV</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Clock Edge -->
+                    <div class="uk-margin">
+                        <legend class="uk-form-label" for="clock-edge">Clock Edge:</legend>
+                        <div class="uk-form-controls">
+                            <fieldset class="uk-fieldset" id="clock-edge">
+                                <div class="uk-grid-small" uk-grid>
+                                    <div class="uk-width-1-1 uk-width-auto@s">
+                                        <label>
+                                            <input class="uk-radio" id="clock-edge-falling" type="radio" name="clock-edge" value="0">
+                                            <span>Falling</span>
+                                        </label>
+                                    </div>
+                                    <div class="uk-width-1-1 uk-width-auto@s">
+                                        <label>
+                                            <input class="uk-radio" id="clock-edge-rising" type="radio" name="clock-edge" value="1">
+                                            <span>Rising</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+
+                    <!-- Assign Mode -->
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="assign-mode">Assign Mode:</label>
+                        <div class="uk-form-controls">
+                            <select class="uk-select" id="assign-mode">
+                                <option value="0">Sequencer Accent</option>
+                                <option value="1">Sequencer Clock</option>
+                                <option value="2">Sequencer Clock/2</option>
+                                <option value="3">Sequencer Clock/4</option>
+                                <option value="4">Sequencer Step Ramp</option>
+                                <option value="5">Sequencer Step Saw</option>
+                                <option value="6">Sequencer Step Triangle</option>
+                                <option value="7">Sequencer Step Random</option>
+                                <option value="8">Sequencer Step 1 Trigger Output</option>
+                                <option value="9">MIDI Velocity</option>
+                                <option value="10">MIDI Channel Pressure</option>
+                                <option value="11">MIDI Pitch Bend</option>
+                                <option value="12">MIDI CC1</option>
+                                <option value="13">MIDI CC2</option>
+                                <option value="14">MIDI CC4</option>
+                                <option value="15">MIDI CC7</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Accent Threshold -->
+                    <div class="uk-margin">
+                        <label class="uk-form-label" for="accent-threshold-container">Accent Threshold:</label>
+                        <div class="uk-form-controls">
+                            <div class="uk-grid-small uk-child-width-1-1" id="accent-threshold-container" uk-grid>
+                                <div>
+                                    <label>
+                                        <input class="uk-checkbox" id="accent-disabled" type="checkbox">
+                                        Disabled
+                                    </label>
+                                </div>
+                                <div id="accent-threshold-container">
+                                    <input class="uk-range" id="accent-threshold" type="range" min="0" max="126" value="96">
+                                    <div class="uk-text-center" id="accent-threshold-label"><span id="accent-threshold-value">96</span> / 126</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="uk-card-footer">
+                <a href="https://codeberg.org/SpotlightKid/grind-control" target="_new" class="uk-icon-link" uk-icon="git-fork"></a>
+            </div>
+        </div>
+
+     </div>
+
+    <script src="assets/js/uikit.min.js"></script>
+    <script src="assets/js/uikit-icons.min.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
+

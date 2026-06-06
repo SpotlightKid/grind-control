@@ -1,0 +1,206 @@
+/* Behringer Grind Control - Custom Styles */
+
+:root {
+    --grind-primary: #FF6B35;
+    --grind-dark: #1e1e1e;
+    --grind-light: #f5f5f5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    background-color: var(--grind-dark);
+    color: #e0e0e0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Header Styling */
+header h1 {
+    color: var(--grind-primary);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+header p {
+    color: #999;
+}
+
+/* Cards */
+.uk-card {
+    background-color: #2a2a2a;
+    border-color: #3a3a3a;
+    color: #e0e0e0;
+}
+
+.uk-card-default .uk-card-header {
+    border-bottom-color: #3a3a3a;
+}
+
+.uk-card-default .uk-card-title {
+    color: var(--grind-primary);
+    font-weight: 700;
+}
+
+.uk-accordion-default .uk-accordion-title {
+    color: var(--grind-primary);
+}
+
+/* Form Controls */
+.uk-select,
+.uk-input,
+.uk-textarea {
+    background-color: #3a3a3a;
+    color: #e0e0e0;
+    border-color: #4a4a4a;
+}
+
+.uk-select:focus,
+.uk-input:focus,
+.uk-textarea:focus {
+    background-color: #3a3a3a;
+    color: #e0e0e0;
+    border-color: var(--grind-primary);
+    box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.1);
+}
+
+/* Range Slider */
+.uk-range {
+    accent-color: var(--grind-primary);
+}
+
+.uk-range::-webkit-slider-thumb {
+    background-color: var(--grind-primary);
+}
+
+.uk-range::-moz-range-thumb {
+    background-color: var(--grind-primary);
+    border-color: var(--grind-primary);
+}
+
+/* Checkboxes and Radio Buttons */
+.uk-checkbox,
+.uk-radio {
+    accent-color: var(--grind-primary);
+}
+
+/* Buttons */
+.uk-button-primary {
+    background-color: var(--grind-primary);
+    color: white;
+}
+
+.uk-button-primary:hover {
+    background-color: #e55a25;
+}
+
+.uk-button-primary:active {
+    background-color: #d44d1a;
+}
+
+/* Labels */
+.uk-form-label {
+    color: #e0e0e0;
+    font-weight: 500;
+}
+
+.uk-text-meta {
+    color: #999;
+}
+
+/* Status Messages */
+.uk-alert {
+    margin-top: 1rem;
+}
+
+.uk-alert-primary {
+    background-color: rgba(255, 107, 53, 0.1);
+    color: #FF9970;
+    border-color: var(--grind-primary);
+}
+
+.uk-alert-success {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: #81c784;
+    border-color: #4caf50;
+}
+
+.uk-alert-warning {
+    background-color: rgba(255, 193, 7, 0.1);
+    color: #fff59d;
+    border-color: #ffc107;
+}
+
+.uk-alert-danger {
+    background-color: rgba(244, 67, 54, 0.1);
+    color: #ef9a9a;
+    border-color: #f44336;
+}
+
+.uk-alert-close {
+    color: currentColor;
+}
+
+/* Fieldset styling */
+.uk-fieldset {
+    border: none;
+    padding: 0;
+}
+
+.uk-fieldset legend {
+    padding: 0;
+    color: #e0e0e0;
+    font-weight: 500;
+}
+
+/* Mobile-first responsive adjustments */
+@media (min-width: 640px) {
+    body {
+        padding: 1rem 0;
+    }
+
+    .uk-container {
+        max-width: 600px;
+    }
+
+    header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .uk-container {
+        max-width: 800px;
+    }
+
+    header {
+        text-align: left;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Print styles */
+@media print {
+    body {
+        background-color: white;
+        color: black;
+    }
+
+    .uk-card {
+        background-color: white;
+        border: 1px solid #ddd;
+    }
+}
+
