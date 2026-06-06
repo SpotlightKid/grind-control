@@ -2,7 +2,7 @@
   "name": "Behringer Grind Control",
   "short_name": "Grind Control",
   "description": "Change settings of a Behringer Grind synthesizer via MIDI",
-  "start_url": "/",
+  "start_url": "index.html",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
