@@ -9,41 +9,33 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='120' fill='%23FF6B35' font-family='monospace' font-weight='bold'>G</text></svg>">
     <link rel="stylesheet" href="assets/css/uikit.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
-    <title>Behringer Grind Control</title>
+    <title>Grind Control</title>
 </head>
 <body>
     <div class="uk-container uk-margin">
         <div class="uk-card uk-card-default uk-margin-bottom">
             <div class="uk-card-header">
-                <h3 class="uk-card-title">Behringer Grind Control</h3>
+                <h3 class="uk-card-title">Grind Control</h3>
             </div>
 
-            <div class="uk-card-body">
-                <ul class="uk-accordion-default" id="midi-settings-container" uk-accordion="multiple: true">
-                    <!-- MIDI Device Selection -->
-                    <li>
-                        <a class="uk-accordion-title" href>MIDI Device <span uk-accordion-icon /></a>
-                        <div class="uk-accordion-content uk-grid-small" uk-grid>
-                            <div>
-                                <select class="uk-select" id="midi-device">
-                                    <option value="">Select a MIDI device...</option>
-                                </select>
-                            </div>
-                            <div class="uk-width-1-3">
-                                <span id="device-status" class="uk-text-small uk-margin-left"></span>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
-
-                <!-- Actions -->
-                <div class="uk-accordion-content" uk-margin>
-                    <button class="uk-button uk-button-primary" id="get-settings-btn">Get All</button>
-                    <button class="uk-button uk-button-primary" id="send-settings-btn">Send All</button>
-                    <button class="uk-button uk-button-primary" id="restore-factory-btn">Restore Factory Settings</button>
+            <div class="uk-card-body" id="main-content">
+                <div class="uk-margin">
+                    <div class="uk-margin-auto-left uk-margin-auto-right uk-width-1-1 uk-width-2-3@m">
+                        <select class="uk-select" id="midi-device">
+                            <option value="">Select MIDI device...</option>
+                        </select>
+                        <span id="device-status"></span>
+                    </div>
                 </div>
 
-                <form class="uk-form-horizontal uk-margin-large">
+                <!-- Actions -->
+                <div class="uk-flex uk-flex-center uk-flex-wrap uk-flex-around uk-flex-wrap-between" id="action-buttons">
+                    <button class="uk-button uk-button-primary uk-margin-small-bottom" id="get-settings-btn">Get All</button>
+                    <button class="uk-button uk-button-primary uk-margin-small-bottom" id="send-settings-btn">Send All</button>
+                    <button class="uk-button uk-button-primary uk-margin-small-bottom" id="restore-factory-btn">Factory Settings</button>
+                </div>
+
+                <form class="uk-form-horizontal uk-margin-small-top">
                     <!-- Pitch Bend Range -->
                     <div class="uk-margin">
                         <label class="uk-form-label" for="pitch-bend">Pitch Bend Range:</label>
@@ -166,9 +158,16 @@
                 </form>
             </div>
 
-            <div class="uk-card-footer">
-                <a href="https://codeberg.org/SpotlightKid/grind-control" target="_new" class="uk-icon-link" uk-icon="git-fork"></a>
-            </div>
+            <footer class="uk-card-footer">
+                <div class="uk-flex uk-flex-right">
+                    <a href="https://chrisarndt.de/grind-control/" target="_new"
+                      title="App home page" class="uk-icon-link" uk-icon="home"></a>
+                    <a href="https://codeberg.org/SpotlightKid/grind-control" target="_new"
+                      title="Source code on codeberg.org" class="uk-icon-link" uk-icon="git-fork"></a>
+                    <a href="https://www.behringer.com/de/products/0718-ACI" target="_new"
+                      title="Behringer Grind product page" class="uk-icon-link" uk-icon="world"></a>
+                </div>
+            </footer>
         </div>
 
      </div>

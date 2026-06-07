@@ -1,4 +1,4 @@
-# Behringer Grind Control
+# Grind Control
 
 A single-page web application to change the settings of a Behringer Grind
 synthesizer via MIDI from your mobile phone or tablet or your desktop browser.

@@ -125,9 +125,17 @@ function updateDeviceStatus() {
 
     if (selected && midiAccess) {
         const output = midiAccess.outputs.get(selected);
-        uiElements.deviceStatus.textContent = output ? '✓ Connected' : '✗ Disconnected';
+        if (output) {
+            uiElements.deviceStatus.setAttribute('uk-icon', "check");
+            uiElements.deviceStatus.setAttribute('uk-tooltip', "Connected");
+        }
+        else {
+            uiElements.deviceStatus.setAttribute('uk-icon', "ban");
+            uiElements.deviceStatus.setAttribute('uk-tooltip', "Disconnected");
+        }
     } else {
-        uiElements.deviceStatus.textContent = '';
+        uiElements.deviceStatus.removeAttribute('uk-icon');
+        uiElements.deviceStatus.removeAttribute('uk-tooltip');
     }
 }
 

@@ -13,7 +13,7 @@
 html, body {
     background-color: var(--grind-dark);
     color: #e0e0e0;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-family: Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 /* Header Styling */
@@ -43,8 +43,22 @@ header p {
     font-weight: 700;
 }
 
+.uk-card-body#main-content {
+    margin-top: 1rem !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
 .uk-accordion-default .uk-accordion-title {
     color: var(--grind-primary);
+}
+
+.uk-card-footer .uk-icon-link {
+    margin-left: 1em;
+}
+
+#midi-device {
+    width: 90%;
 }
 
 /* Form Controls */
