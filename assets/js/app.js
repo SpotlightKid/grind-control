@@ -154,7 +154,7 @@ function updateDeviceStatus() {
     uiElements.deviceStatus.removeAttribute('uk-icon');
     uiElements.deviceStatus.removeAttribute('uk-tooltip');
   }
-  
+
   return false;
 }
 
@@ -278,10 +278,10 @@ function sendSysEx(paramType, data) {
   }
 
   if (typeof data === "number") {
-    data = [data & 0x1F];
+    data = [data & 0x7F];
   }
   else {
-    data = data.map((x) => x & 0x1F);
+    data = data.map((x) => x & 0x7F);
   }
 
   try {
@@ -489,4 +489,3 @@ if (document.readyState === 'loading') {
 } else {
   init();
 }
-
