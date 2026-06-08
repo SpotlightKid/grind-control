@@ -1,5 +1,5 @@
 {
-  "name": "Behringer Grind Control",
+  "name": "Grind Control",
   "short_name": "Grind Control",
   "description": "Change settings of a Behringer Grind synthesizer via MIDI",
   "start_url": "index.html",
