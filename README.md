@@ -19,7 +19,7 @@ desktop or Chrome on Android should work fine.
 ## Features
 
 - Enable/Disable sending MIDI clock
-- Enable/Dsiable sequencer auto-start
+- Enable/Disable sequencer auto-start
 - Set sequencer/arpeggiator clock source
 - Set clock type
 - Set clock edge detection type
@@ -42,4 +42,3 @@ for details.
 
 [mit]: https://choosealicense.com/licenses/mit/
 [license]: ./LICENSE.md
-
