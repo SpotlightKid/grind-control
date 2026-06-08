@@ -5,6 +5,8 @@ synthesizer via MIDI from your mobile phone or tablet or your desktop browser.
 
 <p align="center"><img src="screenshot.png" width="400" /></p>
 
+**Note:** *Neither this software nor its author are affiliated with or endorsed
+by Behringer or its parent company.*
 
 ## Demo
 
